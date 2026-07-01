@@ -1,0 +1,91 @@
+{
+    "author": "spibble",
+    "dependencies": {},
+    "keywords": [
+        "pebble-app"
+    ],
+    "name": "spibble-face",
+    "pebble": {
+        "displayName": "spibble face",
+        "enableMultiJS": true,
+        "messageKeys": [],
+        "projectType": "native",
+        "resources": {
+            "media": [
+                {
+                    "file": "images/qr.bmp",
+                    "name": "QR_BMP",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/spider.bmp",
+                    "name": "SPIDER_BMP",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/spider_sat.bmp",
+                    "name": "SPIDER_SAT_BMP",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "fonts/Grandstander.ttf",
+                    "name": "FONT_GRANDSTANDER_32",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "file": "fonts/Grandstander.ttf",
+                    "name": "FONT_GRANDSTANDER_24",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "file": "images/bluesky.bmp",
+                    "name": "BLUESKY",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/telegram.png",
+                    "name": "TELEGRAM",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/discord.mbp",
+                    "name": "DISCORD",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
+                    "compatibility": "2.7",
+                    "file": "fonts/Jersey10-Regular.ttf",
+                    "name": "FONT_JERSEY_56",
+                    "type": "font"
+                },
+                {
+                    "compatibility": "2.7",
+                    "file": "fonts/Jersey10-Regular.ttf",
+                    "name": "FONT_JERSEY_24",
+                    "type": "font"
+                }
+            ]
+        },
+        "sdkVersion": "3",
+        "targetPlatforms": [
+            "emery"
+        ],
+        "uuid": "00ccf64e-2151-47d1-b2a2-bab7a2ba3bea",
+        "watchapp": {
+            "watchface": true
+        }
+    },
+    "version": "1.0.0"
+}
