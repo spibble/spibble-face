@@ -13,6 +13,12 @@
         "resources": {
             "media": [
                 {
+                    "file": "images/lumii.bmp",
+                    "name": "LUMII_BMP",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
                     "file": "images/qr.bmp",
                     "name": "QR_BMP",
                     "targetPlatforms": null,
@@ -45,6 +51,12 @@
                     "name": "FONT_GRANDSTANDER_24",
                     "targetPlatforms": null,
                     "type": "font"
+                },
+                {
+                    "file": "images/toyhouse.bmp",
+                    "name": "TOYHOUSE",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
                 },
                 {
                     "file": "images/bluesky.bmp",

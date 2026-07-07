@@ -1,9 +1,5 @@
 #include <pebble.h>
 
-
-static char page_arr[5];
-static TextLayer *s_page_layer;
-
 static Window *s_main_window;
 
 /* main watchface window for the icon, time, and date */
@@ -33,9 +29,13 @@ static GBitmap     *s_social_telegram_bmp;
 static BitmapLayer *s_social_bluesky_layer;
 static GBitmap     *s_social_bluesky_bmp;
 
+static BitmapLayer *s_social_toyhouse_layer;
+static GBitmap     *s_social_toyhouse_bmp;
+
 static TextLayer   *s_discord_layer;
 static TextLayer   *s_telegram_layer;
 static TextLayer   *s_bluesky_layer;
+static TextLayer   *s_toyhouse_layer;
 
 /* watchface window for website linking :) */
 static Window      *s_site_window;
@@ -49,6 +49,7 @@ static GBitmap     *s_site_qr_bmp;
 static char        *discord = "spibblest";
 static char        *telegram = "spibble";
 static char        *bluesky = "spibble.site";
+static char        *toyhouse = "spibble";
 static char        *website = "spibble.site";
 
 /* image and font resources */
@@ -126,12 +127,12 @@ static void add_social_bar(Layer *window_layer, BitmapLayer** icon_layer,
   int block_height = 30 + 10;
 
   *icon_bmp = gbitmap_create_with_resource(icon_resource_id);
-  *icon_layer = bitmap_layer_create(GRect(10, 60 + block_height * order, 30, 30));
+  *icon_layer = bitmap_layer_create(GRect(10, 40 + block_height * order, 30, 30));
   bitmap_layer_set_compositing_mode(*icon_layer, GCompOpSet);
   bitmap_layer_set_bitmap(*icon_layer, *icon_bmp);
 
   *tag_layer = text_layer_create(
-      GRect(icon_off, 60 + block_height * order, 160, height)); 
+      GRect(icon_off, 40 + block_height * order, 160, height)); 
   text_layer_set_background_color(*tag_layer, GColorClear);
   text_layer_set_text_color(*tag_layer, GColorBlack);
   text_layer_set_font(*tag_layer, s_font_small);
@@ -177,6 +178,11 @@ static void update_page() {
   update_time();
 }
 
+// temp (delete)
+TextLayer *s_name_layer;
+TextLayer *s_name_shadow_layer;
+
+
 /* handler fns */
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) { update_time(); }
 
@@ -187,13 +193,36 @@ static void main_window_load(Window *window) {
   // Get information about the Window
   Layer *window_layer = window_get_root_layer(window);
   
-  // Create bitmap layer
-  s_spider_bmp = gbitmap_create_with_resource(RESOURCE_ID_SPIDER_SAT_BMP);
+  // Create bitmap layer (change image)
+  s_spider_bmp = gbitmap_create_with_resource(RESOURCE_ID_LUMII_BMP);
   s_spider_layer = bitmap_layer_create(GRect(0, 0, 200, 200));
   bitmap_layer_set_compositing_mode(s_spider_layer, GCompOpSet);
   bitmap_layer_set_bitmap(s_spider_layer, s_spider_bmp);
   
   layer_add_child(window_layer, bitmap_layer_get_layer(s_spider_layer));
+  
+  // temp (delete)
+  
+  s_name_shadow_layer = text_layer_create(
+      GRect(12, 2, 100, 40));
+  text_layer_set_background_color(s_name_shadow_layer, GColorClear);
+  text_layer_set_text_color(s_name_shadow_layer, GColorFolly);
+  text_layer_set_font(s_name_shadow_layer, s_font);
+  text_layer_set_text_alignment(s_name_shadow_layer, GTextAlignmentLeft);
+  text_layer_set_text(s_name_shadow_layer,"Lumii");
+  
+  s_name_layer = text_layer_create(
+      GRect(10, 0, 100, 40));
+  text_layer_set_background_color(s_name_layer, GColorClear);
+  text_layer_set_text_color(s_name_layer, GColorBlack);
+  text_layer_set_font(s_name_layer, s_font);
+  text_layer_set_text_alignment(s_name_layer, GTextAlignmentLeft);
+  text_layer_set_text(s_name_layer,"Lumii");
+  
+  layer_add_child(window_layer, text_layer_get_layer(s_name_shadow_layer));
+  layer_add_child(window_layer, text_layer_get_layer(s_name_layer));
+  
+  
   
   // Add the rest
   add_date_time_bar(window_layer);
@@ -239,6 +268,7 @@ static void tags_window_load(Window *window) {
   add_social_bar(window_layer, &s_social_discord_layer, &s_social_discord_bmp, RESOURCE_ID_DISCORD, &s_discord_layer, discord, 0);
   add_social_bar(window_layer, &s_social_telegram_layer, &s_social_telegram_bmp, RESOURCE_ID_TELEGRAM, &s_telegram_layer, telegram, 1);
   add_social_bar(window_layer, &s_social_bluesky_layer, &s_social_bluesky_bmp, RESOURCE_ID_BLUESKY, &s_bluesky_layer, bluesky, 2);
+    add_social_bar(window_layer, &s_social_toyhouse_layer, &s_social_toyhouse_bmp, RESOURCE_ID_TOYHOUSE, &s_toyhouse_layer, toyhouse, 3);
   
   add_date_time_bar(window_layer);
 }
@@ -252,6 +282,9 @@ static void tags_window_unload(Window *window) {
   
   bitmap_layer_destroy(s_social_bluesky_layer);
   gbitmap_destroy(s_social_bluesky_bmp);
+  
+  bitmap_layer_destroy(s_social_toyhouse_layer);
+  gbitmap_destroy(s_social_toyhouse_bmp);
   
   text_layer_destroy(s_socials_layer);
   text_layer_destroy(s_socials_shadow_layer);
